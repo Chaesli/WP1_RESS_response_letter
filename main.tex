@@ -130,7 +130,7 @@ where $\mathcal{G}_{\text{prog}}(e,p)$ is the set of prognostic tasks of aircraf
 The RUL uncertainty setting in Section 5 lacks sufficient justification. The component-health information is synthetically generated from predefined distributions rather than obtained from an actual prognostic model. Therefore, the claim of "real-world validation" should be moderated. The manuscript should clearly distinguish between real operational data and synthetic RUL uncertainty and provide stronger justification for the assumed distributions.
 \end{cmt}
 
-\response We agree and have moderated the claim. The manuscript now states throughout that the framework is evaluated on real flight and maintenance data combined with synthetic RUL scenarios (Abstract, Sections 1, 5.1 and 8). We also revised the uncertainty model and its justification (Section 5.3). The RUL error is Gaussian with a standard deviation that grows with the predicted RUL, $\sigma = 1 + 0.124\,\mu$ flight cycles. This follows the prognostic accuracy cone and the RUL-proportional safety margin used in alarm-based maintenance planning. A Gaussian with an input-dependent variance is also the standard output of deep-learning RUL models with a heteroscedastic likelihood. The same model is used for planning, for the training data and for the evaluation.
+\response We agree and have moderated the claim. The manuscript now states throughout that the framework is evaluated on real flight and maintenance data combined with synthetic RUL scenarios (Abstract, Sections 1, 5.1 and 8). Section 7.6 states the synthetic RUL uncertainty and the simplified degradation model as a limitation of the case study. We also revised the uncertainty model and its justification (Section 5.3). The RUL error is Gaussian with a standard deviation that grows with the predicted RUL, $\sigma = 1 + 0.124\,\mu$ flight cycles. This follows the prognostic accuracy cone and the RUL-proportional safety margin used in alarm-based maintenance planning. A Gaussian with an input-dependent variance is also the standard output of deep-learning RUL models with a heteroscedastic likelihood. The same model is used for planning, for the training data and for the evaluation.
 
 Since the assumed distribution remains a modelling choice, the final plans were re-evaluated under six other uncertainty structures (Appendix H, see also our response to Comment 2.1). The learned and the engineered model remain cheaper than both deterministic models in every case, and the learned model costs 3.7 to 5.5\% less than the tuned buffer.
 
@@ -139,6 +139,7 @@ Since the assumed distribution remains a modelling choice, the final plans were 
 \item "Real-world validation" replaced by "real flight and maintenance data combined with synthetic RUL scenarios" (Abstract, Sections 1, 5.1 and 8).
 \item New heteroscedastic uncertainty model and its justification (Section 5.3).
 \item New robustness analysis under six uncertainty structures (Section 7.4, Appendix H).
+\item Limitation "Synthetic RUL uncertainty" (Section 7.6).
 \end{itemize}
 
 \begin{cmt}{}{}
@@ -194,6 +195,7 @@ The learned and the engineered model remain cheaper than both deterministic mode
 \item Description of the uncertainty model corrected and aligned with the implementation, now a heteroscedastic Gaussian (Section 5.3).
 \item Robustness of the final plans under six uncertainty structures (Section 7.4, Appendix H, Table H.1).
 \item Real prognostic models as the source of the RUL scenarios named as future work (Section 7.7).
+\item Limitation "Synthetic RUL uncertainty" (Section 7.6).
 \end{itemize}
 
 \begin{cmt}{}{}
@@ -207,6 +209,7 @@ The connection between the assumed RUL uncertainty model and the actual airline 
 \item Stated that the RUL predictions and their uncertainty are synthetic and that no health monitoring data were used (Sections 5.1 and 5.3).
 \item Described how a real prognostic model enters through the scenario sampler (Section 5.3).
 \item Prognostic models trained on the health monitoring data of the SWISS fleet named as future work (Section 7.7).
+\item Limitation "Synthetic RUL uncertainty" (Section 7.6).
 \end{itemize}
 
 \begin{cmt}{}{}
@@ -286,7 +289,7 @@ The comparison is now built as a ladder that isolates the contribution of each c
 Some interpretations of the experimental results appear stronger than what is directly supported by the evidence. The manuscript frequently describes the proposed approach as providing operationally superior or practically deployable solutions. However, several assumptions remain idealised, including deterministic flight schedules, simplified recovery processes, and synthetic RUL uncertainty.
 \end{cmt}
 
-\response We agree and revised the interpretation of the results in Sections 6 to 8. Statements that the approach is operationally superior or practically deployable were removed. The gains are reported with their size and test, and small differences are named as such. Section 7.6 now states the idealised assumptions explicitly, namely the deterministic flight schedules, the simplified recovery policy, the approximate cost weights, the real-world baseline and the experimental scale. The synthetic RUL uncertainty is stated in Sections 5.3 and 8, and its effect on the ranking is examined in Section 7.4. Section 7.7 names real prognostic models as the next step.
+\response We agree and revised the interpretation of the results in Sections 6 to 8. Statements that the approach is operationally superior or practically deployable were removed. The gains are reported with their size and test, and small differences are named as such. Section 7.6 now states the idealised assumptions explicitly, namely the synthetic RUL uncertainty, the deterministic flight schedules, the simplified recovery policy, the approximate cost weights, the real-world baseline and the experimental scale. The effect of other uncertainty structures on the ranking is examined in Section 7.4, and Section 7.7 names real prognostic models as the next step.
 
 \changes
 \begin{itemize}[nosep]
