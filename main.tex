@@ -43,9 +43,9 @@ The main changes are the following.
 \item \textbf{Learned recourse model.} The neural network surrogate is replaced by a recourse model that is learned from simulated recovery outcomes, is monotone and convex in the plan and is embedded exactly as a linear program (Sections 4.1, 4.3 and 4.4).
 \item \textbf{Fair comparison.} The comparison is built as a ladder from deterministic planning on the expected RUL (D-JNT) over a tuned RUL buffer (D-JNT-BUF) to the learned model (S-JNT-LRN). An engineered recourse term built with knowledge of the evaluation rules (S-JNT-ENG) and a neural variant (S-JNT-NN) serve as references (Section 5.5, Tables 4 and 6).
 \item \textbf{Linked sequential planning.} A second sequential model links the two stages through a relaxed maintenance model in the tail-assignment stage, which separates the value of the stage link from that of joint planning (Sections 5.5.1 and 7.2).
-\item \textbf{Recomputed results.} All models were evaluated on the 500 case-study instances with 500 common scenarios per instance. The statistical analysis was redone with paired two-sided Wilcoxon tests, effect sizes and a Holm correction (Section 6.1, Appendix K).
-\item \textbf{Uncertainty model and robustness.} The RUL error now has a standard deviation that grows with the predicted RUL. The final plans were re-evaluated under six other uncertainty structures and re-priced with other cost weights (Appendices H and M).
-\item \textbf{Scalability of the stochastic models.} A new study solves the stochastic models up to 15 aircraft and 10 days and evaluates the plans at five sizes (Section 6.2, Appendix N).
+\item \textbf{Recomputed results.} All models were evaluated on the 500 case-study instances with 500 common scenarios per instance. The statistical analysis was redone with paired two-sided Wilcoxon tests, effect sizes and a Holm correction (Section 6.1, Appendix J).
+\item \textbf{Uncertainty model and robustness.} The RUL error now has a standard deviation that grows with the predicted RUL. The final plans were re-evaluated under six other uncertainty structures and re-priced with other cost weights (Appendices H and L).
+\item \textbf{Scalability of the stochastic models.} A new study solves the stochastic models up to 15 aircraft and 10 days and evaluates the plans at five sizes (Section 6.2, Appendix M).
 \item \textbf{Framing and limitations.} The Introduction now states the methodological contributions, defines CBM and PdM and reviews the modelling of RUL uncertainty. Claims were moderated throughout, and Section 7.6 states the idealised assumptions.
 \end{itemize}
 
@@ -148,15 +148,15 @@ The consistency and scalability analysis in Section 6 need further improvement. 
 
 \response We thank the reviewer and agree on both points.
 
-(a) The reviewer is right that several statements in the submitted version did not match the tables. All results were recomputed from the final runs, and every number in the text was checked against the tables with a script. Every percentage in the text is now relative to the model it is compared with and is taken from the paired tests (Appendices K and L).
+(a) The reviewer is right that several statements in the submitted version did not match the tables. All results were recomputed from the final runs, and every number in the text was checked against the tables with a script. Every percentage in the text is now relative to the model it is compared with and is taken from the paired tests (Appendices J and K).
 
-(b) We added direct scalability evidence for the stochastic models (Section 6.2, Appendix N). D-JNT, S-JNT-LRN, D-SEQ and S-SEQ-LRN-S12 were solved on 50 instances per size at 5 to 15 aircraft and at 3 to 10 days. The learned term adds no binary variables, but it makes the joint model harder to solve. S-JNT-LRN reaches the 1\% gap on all instances at the base size and on 86\% at 7 aircraft, and from 10 aircraft or 5 days onwards the median instance stops at the time limit. The linked sequential model S-SEQ-LRN-S12 reaches the gap on all instances up to 10 aircraft and up to 7 days. Since solve times alone do not show plan quality, the plans were also evaluated at five sizes (Section 6.2.2). S-JNT-LRN has the lowest total cost at every evaluated size, although its lead over the tuned buffer shrinks from 3.8\% at 3 days to 0.5\% at 10 days. The deterministic scalability study was rerun with the current code (Appendix O). The conclusions in Section 7.3 now rest on these results and are limited to the evaluated sizes.
+(b) We added direct scalability evidence for the stochastic models (Section 6.2, Appendix M). D-JNT, S-JNT-LRN, D-SEQ and S-SEQ-LRN-S12 were solved on 50 instances per size at 5 to 15 aircraft and at 3 to 10 days. The learned term adds no binary variables, but it makes the joint model harder to solve. S-JNT-LRN reaches the 1\% gap on all instances at the base size and on 86\% at 7 aircraft, and from 10 aircraft or 5 days onwards the median instance stops at the time limit. The linked sequential model S-SEQ-LRN-S12 reaches the gap on all instances up to 10 aircraft and up to 7 days. Since solve times alone do not show plan quality, the plans were also evaluated at five sizes (Section 6.2.2). S-JNT-LRN has the lowest total cost at every evaluated size, although its lead over the tuned buffer shrinks from 3.8\% at 3 days to 0.5\% at 10 days. The deterministic scalability study was rerun with the current code (Appendix N). The conclusions in Section 7.3 now rest on these results and are limited to the evaluated sizes.
 
 \changes
 \begin{itemize}[nosep]
 \item All numbers in Sections 6 to 8 and the appendices recomputed and checked against the tables.
-\item New stochastic scalability study (Section 6.2.1, Table 7, Appendix N) and evaluated plans at larger sizes (Section 6.2.2, Table 8).
-\item Deterministic scalability study rerun with the current code (Appendix O).
+\item New stochastic scalability study (Section 6.2.1, Table 8, Appendix M) and evaluated plans at larger sizes (Section 6.2.2, Table 9).
+\item Deterministic scalability study rerun with the current code (Appendix N).
 \item Deployment guidance rewritten and limited to the evaluated sizes (Section 7.3).
 \end{itemize}
 
@@ -170,7 +170,7 @@ We also moderated the claims. The comparison with the real-world baseline is pre
 
 \changes
 \begin{itemize}[nosep]
-\item Statistical analysis redone (Section 6.1.2, Appendix K).
+\item Statistical analysis redone (Section 6.1.2, Appendix J).
 \item Claims on industrial benefit, significance and deployment readiness moderated in Sections 6 to 8 and the appendix.
 \item Simplified recovery policy and real-world baseline discussed as limitations (Section 7.6).
 \end{itemize}
@@ -233,12 +233,12 @@ The evaluation-stage heuristic may introduce bias into the reported benefits of 
 
 \response We thank the reviewer for this important point. The evaluation heuristic permits only flight cancellations and reactive maintenance and no aircraft swaps, so it likely overstates the cost of an RUL violation. This bias favours plans with fewer violations, and it affects the comparison with the real-world baseline most strongly. We removed the statement that the heuristic does not alter the ranking and discuss the direction of the bias in Section 7.6.
 
-We also revised the real-world baseline. It is now evaluated on all 500 instances with the same scenarios and the same evaluation as all other models. The airline's plans contain no prognostic tasks, so these are added by a transparent rule (Real-Deadline). Every component whose expected RUL runs out within the horizon receives its task in the last real maintenance slot on or before that day, and no additional slot is opened. The learned model costs 27.52\% less than Real-Deadline. The tuned buffer already reaches 24.39\% and deterministic joint planning 7.48\% (Section 7.1, Appendix L), so most of the gain comes from handling the RUL uncertainty at all. We state that the baseline is a reference for the value of uncertainty-aware planning rather than an estimate of the airline's actual performance.
+We also revised the real-world baseline. It is now evaluated on all 500 instances with the same scenarios and the same evaluation as all other models. The airline's plans contain no prognostic tasks, so these are added by a transparent rule (Real-Deadline). Every component whose expected RUL runs out within the horizon receives its task in the last real maintenance slot on or before that day, and no additional slot is opened. The learned model costs 27.52\% less than Real-Deadline. The tuned buffer already reaches 24.39\% and deterministic joint planning 7.48\% (Section 7.1, Appendix K), so most of the gain comes from handling the RUL uncertainty at all. We state that the baseline is a reference for the value of uncertainty-aware planning rather than an estimate of the airline's actual performance.
 
 \changes
 \begin{itemize}[nosep]
 \item Statement that the heuristic does not alter the ranking removed, direction of the bias discussed (Section 7.6).
-\item Real-world baseline evaluated on all 500 instances with the same scenarios, a second variant in Appendix L.
+\item Real-world baseline evaluated on all 500 instances with the same scenarios, a second variant in Appendix K.
 \item Gains over the real-world baseline presented as a reference only (Sections 7.1 and 7.6).
 \end{itemize}
 
@@ -250,7 +250,7 @@ The claimed industrial applicability is not fully supported by the current exper
 
 \changes
 \begin{itemize}[nosep]
-\item Stochastic scalability study and evaluated plans at larger sizes (Section 6.2, Appendix N).
+\item Stochastic scalability study and evaluated plans at larger sizes (Section 6.2, Appendix M).
 \item Deployment guidance limited to the evaluated sizes and fleet decomposition as the route to the full fleet (Section 7.3).
 \item Limitation "Experimental scale" (Section 7.6).
 \end{itemize}
@@ -280,7 +280,7 @@ The comparison is now built as a ladder that isolates the contribution of each c
 
 \changes
 \begin{itemize}[nosep]
-\item Comparison ladder D-JNT, D-JNT-BUF, S-JNT-LRN with S-JNT-ENG and S-JNT-NN as references (Section 5.5, Tables 4 and 6, Appendix I).
+\item Comparison ladder D-JNT, D-JNT-BUF, S-JNT-LRN with S-JNT-ENG and S-JNT-NN as references (Section 5.5, Tables 4 and 6).
 \item Model types inside the MILP (Appendix B).
 \item Learning curve on a fixed evaluation set (Appendix F).
 \end{itemize}
@@ -317,13 +317,13 @@ The treatment of the 95th-percentile risk measures requires further clarificatio
 
 (2) The two percentile-based models are no longer part of the comparison. Planning on a lower RUL quantile is now a special case of the tuned buffer D-x-BUF, which reduces the RUL by $z$ standard deviations, with $z$ chosen on the validation instances (Section 4.4). The 95\% lower bound ($z = 1.645$) costs 3.8\% more than the tuned value on these instances. The model that optimised the 95th percentile of the evaluation cost is replaced by the learned recourse model, which estimates the expected recourse cost. No model optimises a cost percentile any more, so a percentile only appears as an RUL quantile in the buffer.
 
-(3) The evaluation now uses 500 scenarios per instance, common to all models. With 100 instead of 500 scenarios, the mean total cost of every model changes by at most 0.06\%, and all tests keep their result (Appendix J).
+(3) The evaluation now uses 500 scenarios per instance, common to all models. With 100 instead of 500 scenarios, the mean total cost of every model changes by at most 0.06\%, and all tests keep their result (Appendix I).
 
 \changes
 \begin{itemize}[nosep]
 \item Conservative RUL defined as the lower bound, D-x-95 replaced by the tuned buffer D-x-BUF with $z = 1.645$ as a special case (Section 4.4).
 \item Cost-percentile models replaced by the learned recourse model (Sections 4.3 and 5.5).
-\item Evaluation on 500 common scenarios per instance and comparison with 100 scenarios (Sections 5.6 and 6.3, Appendix J).
+\item Evaluation on 500 common scenarios per instance and comparison with 100 scenarios (Sections 5.6 and 6.3, Appendix I).
 \end{itemize}
 
 \begin{cmt}{}{}
@@ -342,7 +342,7 @@ Third, the 22 S-JNT-LRN instances that stopped at the time limit of 600 s were s
 \begin{itemize}[nosep]
 \item Surrogate replaced by the learned recourse model (Sections 4.1, 4.3 and 4.4).
 \item Prediction error on the final plans and cross-prediction check (Appendix C, Section 6.3).
-\item Longer solves of the time-limited instances (Appendix J).
+\item Longer solves of the time-limited instances (Appendix I).
 \item Exploitation discussed as a limitation (Section 7.6).
 \end{itemize}
 
@@ -350,7 +350,7 @@ Third, the 22 S-JNT-LRN instances that stopped at the time limit of 600 s were s
 The statistical testing in Appendix 8.8 should be carefully checked. The Wilcoxon signed-rank test is performed on 500 paired evaluation instances, but the manuscript defines (N=1000) by combining 500 observations from each configuration. For a paired test, the effective sample size should normally correspond to the number of paired differences. Please verify the calculation of the Wilcoxon statistic, p-values, and rank-biserial correlation, and ensure that the direction of the one-sided hypothesis is consistently described.
 \end{cmt}
 
-\response We thank the reviewer for this careful check. All points were correct, and we have redone the analysis (Appendix K).
+\response We thank the reviewer for this careful check. All points were correct, and we have redone the analysis (Appendix J).
 
 (1) The test had been run on the two configurations pooled ($N = 1'000$), which explains the reported statistic and the wrong $N$ in the rank-biserial formula. It now uses $N = 500$ matched differences per comparison, and results of different models are never pooled.
 (2) The test had been computed on the evaluation cost only. It now uses the total cost, so that the mean differences match the main results table.
@@ -361,20 +361,20 @@ All differences are significant at $p < 0.001$, also after a Holm correction ove
 
 \changes
 \begin{itemize}[nosep]
-\item Wilcoxon analysis redone with $N = 500$ paired differences, total cost, two-sided tests, rank-biserial correlation, bootstrap confidence intervals and a Holm correction (Section 6.1.2, Appendices K and L, Tables K.1 and L.2).
+\item Wilcoxon analysis redone with $N = 500$ paired differences, total cost, two-sided tests, rank-biserial correlation, bootstrap confidence intervals and a Holm correction (Section 6.1.2, Appendices J and K, Tables J.1 and K.2).
 \end{itemize}
 
 \begin{cmt}{}{}
 The scalability analysis is mainly conducted using the deterministic D-EX and D-2SP models, while the stochastic S-EX and S-2SP variants are excluded because NN retraining would be required. However, the manuscript subsequently gives deployment recommendations for S-EX-95 and S-2SP-95 at different fleet sizes and planning horizons. Please provide additional scalability experiments for the stochastic models or moderate the corresponding conclusions, because the embedded ReLU network introduces additional binary variables and constraints that may significantly affect MILP complexity.
 \end{cmt}
 
-\response We agree and provide the requested experiments (Section 6.2, Appendix N, see also our response to Comment 1.5). The stochastic models were solved at 5 to 15 aircraft and at 3 to 10 days with the model trained at the base size, without retraining. The new learned recourse model is convex in the plan and embedded as a linear program, so it adds no binary variables. The joint model with the learned term has exactly the binaries of the deterministic model at every size. The term nevertheless makes the model harder to solve. The joint model reaches the 1\% gap on all instances at the base size and on 86\% at 7 aircraft, while the linked sequential model reaches it up to 10 aircraft and up to 7 days. The plans were also evaluated at five sizes, and the joint model has the lowest total cost at every evaluated size, even when it stops at the time limit.
+\response We agree and provide the requested experiments (Section 6.2, Appendix M, see also our response to Comment 1.5). The stochastic models were solved at 5 to 15 aircraft and at 3 to 10 days with the model trained at the base size, without retraining. The new learned recourse model is convex in the plan and embedded as a linear program, so it adds no binary variables. The joint model with the learned term has exactly the binaries of the deterministic model at every size. The term nevertheless makes the model harder to solve. The joint model reaches the 1\% gap on all instances at the base size and on 86\% at 7 aircraft, while the linked sequential model reaches it up to 10 aircraft and up to 7 days. The plans were also evaluated at five sizes, and the joint model has the lowest total cost at every evaluated size, even when it stops at the time limit.
 
 Two choices of this study are stated openly. At horizons above 3 days, the first stage of the sequential model allows each prognostic task up to $\lceil D/3 \rceil$ times. This limit was not tuned and leaves the base-size results unchanged. The buffers of the deterministic references were tuned at the base size and not retuned. The deployment recommendations in Section 7.3 were rewritten on the basis of these results.
 
 \changes
 \begin{itemize}[nosep]
-\item New stochastic scalability study and evaluated plans at larger sizes (Section 6.2, Appendix N).
+\item New stochastic scalability study and evaluated plans at larger sizes (Section 6.2, Appendix M).
 \item Horizon extrapolation of the learned model checked on labelled plans (Section 6.2).
 \item Deployment recommendations rewritten (Section 7.3).
 \end{itemize}
@@ -398,12 +398,12 @@ The evaluation-stage heuristic is used both to generate the NN training targets 
 
 \response We agree. The evaluation heuristic generates the training labels of the learned recourse model and evaluates the plans, so the model learns the cost structure of this specific evaluator (Section 7.6). Richer recovery options such as aircraft swaps, crew reassignment or network recovery would reduce the cost of RUL violations. The absolute gains of the stochastic approaches are therefore likely smaller in practice, and we removed the claim that the simplified policy does not alter the ranking.
 
-To show how far the ranking depends on the assumptions, the final plans were re-evaluated under six other uncertainty structures and re-priced with other cost weights (Appendices H and M). The learned and the engineered model remain cheaper than both deterministic models in every uncertainty case. The order between the learned and the engineered model depends on the case and on the cancellation weight. We also revised the comparison with the real-world baseline, which this bias affects most (see our response to Comment 2.4), and qualified the claims in Section 7.1 and the Conclusion. An evaluation with a richer recovery policy is listed as future work (Section 7.7).
+To show how far the ranking depends on the assumptions, the final plans were re-evaluated under six other uncertainty structures and re-priced with other cost weights (Appendices H and L). The learned and the engineered model remain cheaper than both deterministic models in every uncertainty case. The order between the learned and the engineered model depends on the case and on the cancellation weight. We also revised the comparison with the real-world baseline, which this bias affects most (see our response to Comment 2.4), and qualified the claims in Section 7.1 and the Conclusion. An evaluation with a richer recovery policy is listed as future work (Section 7.7).
 
 \changes
 \begin{itemize}[nosep]
 \item Effect of the simplified recovery policy on the learned model and on the gains discussed (Section 7.6).
-\item Robustness to uncertainty structures and cost weights (Appendices H and M).
+\item Robustness to uncertainty structures and cost weights (Appendices H and L).
 \item Real-world claims qualified (Section 7.1, Conclusion), richer recovery as future work (Section 7.7).
 \end{itemize}
 
@@ -413,12 +413,12 @@ The reported ranking of the optimisation strategies depends on several economic 
 
 \response We thank the reviewer for this comment. In the submitted version, Section 6.1.1 referred to a parameter table that was missing, and we apologise for this. All cost parameters are now listed in Table E.2 (Appendix E), with their values and where they enter. These values are relative weights set by us to reflect the priorities between flight cancellations, maintenance slots and early maintenance, and they are only loosely calibrated to airline cost data. For the cancellation weight, we give the EUROCONTROL Standard Inputs (2024) for orientation.
 
-Since only the ratios between the weights affect the plans, we re-priced the final plans of all joint models with one weight changed at a time (Appendix M). The S-EX-95 model of the submitted version was replaced (see our response to Comment 3.2), so the analysis refers to the proposed model S-JNT-LRN. The reactive, slot and outstation weights leave S-JNT-LRN the cheapest model and change its differences to the engineered term and the tuned buffer by less than one percentage point, while its difference to deterministic planning moves by up to 3.1 points. The cancellation weight changes the ranking. The engineered term is cheapest at twice and four times the weight, and deterministic planning at a quarter of it. The plans were not re-optimised for the changed weights, so the analysis shows how robust the given plans are to a misspecified cost ratio. While compiling the table, we also found that the description of the unused-interval penalty did not match the implementation, and Eq. 5 and the new Eq. 6 (Section 4.2.2) now describe it as implemented.
+Since only the ratios between the weights affect the plans, we re-priced the final plans of all joint models with one weight changed at a time (Appendix L). The S-EX-95 model of the submitted version was replaced (see our response to Comment 3.2), so the analysis refers to the proposed model S-JNT-LRN. The reactive, slot and outstation weights leave S-JNT-LRN the cheapest model and change its differences to the engineered term and the tuned buffer by less than one percentage point, while its difference to deterministic planning moves by up to 3.1 points. The cancellation weight changes the ranking. The engineered term is cheapest at twice and four times the weight, and deterministic planning at a quarter of it. The plans were not re-optimised for the changed weights, so the analysis shows how robust the given plans are to a misspecified cost ratio. While compiling the table, we also found that the description of the unused-interval penalty did not match the implementation, and Eq. 5 and the new Eq. 6 (Section 4.2.2) now describe it as implemented.
 
 \changes
 \begin{itemize}[nosep]
 \item New cost parameter table with values and sources (Table E.2, Appendix E).
-\item Cost-weight sensitivity on the final plans (Appendix M, Tables M.1 and M.2).
+\item Cost-weight sensitivity on the final plans (Appendix L, Tables L.1 and L.2).
 \item Unused-interval penalty described as implemented (Section 4.2.2, Eqs. 5 and 6).
 \item Limitation "Approximate cost weights" (Section 7.6).
 \end{itemize}
@@ -561,7 +561,7 @@ Different types of neural networks should be used in the proposed method and com
 \changes
 \begin{itemize}[nosep]
 \item Three model types inside the MILP compared (Appendix B, Section 4.3).
-\item Neural variant S-JNT-NN in the main comparison (Section 6.1, Appendix I).
+\item Neural variant S-JNT-NN in the main comparison (Section 6.1, Table 6).
 \end{itemize}
 
 \end{document}
