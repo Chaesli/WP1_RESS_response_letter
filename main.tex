@@ -375,7 +375,7 @@ Two choices of this study are stated openly. At horizons above 3 days, the first
 \changes
 \begin{itemize}[nosep]
 \item New stochastic scalability study and evaluated plans at larger sizes (Section 6.2, Appendix N).
-\item Horizon extrapolation of the learned model checked on labelled plans (Section 6.3).
+\item Horizon extrapolation of the learned model checked on labelled plans (Section 6.2).
 \item Deployment recommendations rewritten (Section 7.3).
 \end{itemize}
 
@@ -468,11 +468,11 @@ We agree that a probabilistic RUL model trained on C-MAPSS or N-CMAPSS would be 
 Second, the manuscript appears to use condition-based maintenance (CBM) and PdM interchangeably. These concepts are related but should not be treated as synonymous. CBM generally determines maintenance actions based on the observed or estimated current condition of an asset, whereas PdM typically uses prognostic information, such as predicted degradation trajectories or RUL, to anticipate future failures and optimize maintenance timing. Since the proposed framework explicitly relies on RUL predictions, the authors should clearly define the maintenance paradigm being considered and consistently distinguish CBM from PdM throughout the manuscript. The roles of condition monitoring, prognostics, and maintenance decision-making should also be clarified.
 \end{cmt}
 
-\response We agree and thank the reviewer for this clarification. The Introduction now defines both terms (Section 1). CBM is a policy that uses information about the health condition of a system to choose maintenance interventions. It comprises condition monitoring, diagnostics and prognostics, and maintenance decision-making. PdM is the part of CBM that uses RUL predictions to schedule maintenance before failure. Since the framework addresses the decision-making step and takes a probabilistic RUL prediction as given, the manuscript now uses PdM throughout, including the keywords, the contributions and the RUL constraint PdM.1.
+\response We agree and thank the reviewer for this clarification. The Introduction now defines both terms and distinguishes them as suggested (Section 1). Aircraft maintenance has traditionally been preventive, with tasks at fixed intervals set by the maintenance programme. CBM uses sensor measurements and condition monitoring to base maintenance decisions on the observed health of a component. It therefore acts once a fault is detected or a threshold is exceeded, which often leaves little time for planning. PdM uses prognostics, which predict the RUL of a component, to schedule maintenance before the failure. A probabilistic RUL prediction also allows the planner to assess the risk that a component fails before the aircraft reaches a maintenance slot. The framework addresses this planning decision and takes the RUL distribution of each monitored component as an input. The manuscript therefore uses PdM throughout, including the keywords, the contributions and the RUL constraint PdM.1.
 
 \changes
 \begin{itemize}[nosep]
-\item CBM and PdM defined, with the roles of condition monitoring, prognostics and decision-making (Section 1).
+\item Preventive maintenance, CBM and PdM distinguished, with the roles of condition monitoring, prognostics and the planning decision (Section 1).
 \item PdM used consistently throughout, including keywords, contributions and Section 3.2.
 \end{itemize}
 
